@@ -4,14 +4,14 @@ Automated installation and configuration script for mining **VerusCoin (VRSC)** 
 
 ## Supported Environments
 
-* **Linux Desktop / Server:** Ubuntu, Debian, and derivatives
+* **Linux Desktop / Server:** Ubuntu, Debian, and derivatives (`x86_64` & `aarch64`)
 * **Android / Mobile Linux:** Termux, UserLAnd
 
 ## Features
 
-* **Automated Dependencies:** Automatically installs required build tools, compilers, and libraries.
-* **Streamlined Setup:** Compiles and configures `ccminer` without repetitive manual steps.
-* **Cross-Environment Support:** Works seamlessly on standard Debian/Ubuntu systems as well as Termux and UserLAnd.
+* **Automated Dependencies:** Automatically installs required system packages and libraries.
+* **Smart Setup & Fallback:** Detects your CPU architecture, downloads the optimal pre-compiled `ccminer` binary (with automatic source compilation fallback on `x86_64`), and configures everything automatically.
+* **Interactive Configuration:** Prompts for your wallet address, worker name, and CPU threads during setup to generate `config.json` and startup scripts (`start.sh` & `run`).
 
 ## Quick Installation
 
@@ -24,9 +24,34 @@ chmod +x install.sh
 ./install.sh
 ```
 
-## Configuration
+## Usage & Configuration
 
-After the installation completes, update your mining pool address, wallet address, and worker name inside the generated configuration file (`config.json` or startup script) before running the miner.
+All miner binaries, scripts, and configuration files are located in the `~/ccminer` directory.
+
+### Running the Miner
+
+* **Background Mode (Recommended):**
+  ```bash
+  cd ~/ccminer && ./start.sh
+  ```
+* **Foreground Mode (Direct output):**
+  ```bash
+  cd ~/ccminer && ./run
+  ```
+
+### Managing Background Session
+
+* **View live mining logs:** `screen -x ccminer`
+* **Detach from screen (keep mining running):** Press `Ctrl + A`, then press `D`
+* **Stop the miner:** `screen -X -S ccminer quit`
+
+### Editing Configuration
+
+During installation, the script automatically generates `~/ccminer/config.json` with your pool, wallet, and thread settings. To modify these values later, open the file with a text editor:
+
+```bash
+nano ~/ccminer/config.json
+```
 
 ## Contributing
 
