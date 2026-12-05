@@ -1,4 +1,4 @@
-# verus-oto-ccminer-2024
+# verus-oto-ccminer
 Auto-Install Miner verus coin/Verus 2.2 with ccminer
 
 # For Linux Ubuntu-Debian / Termux / UserLand install
