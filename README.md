@@ -1,12 +1,17 @@
 # verus-oto-ccminer
-Auto-Install Miner verus coin/Verus 2.2 with ccminer
 
-# For Linux Ubuntu-Debian / Termux / UserLand install
-* On Terminal type :
-  - Termux : "pkg install git -y"
-  - UserLand : "sudo apt-get install git -y"
-* And then On Terminal type:
-  
-  >"git clone https://github.com/awanhitam78/verus-oto-ccminer.git"
-  >
-  > "cd ~/verus-oto-ccminer/ && chmod +x install.sh && ./install.sh"
+Automated installation and configuration script for mining **VerusCoin (VRSC)** using `ccminer`. Designed for quick, hassle-free deployment across desktop and mobile Linux environments.
+
+## Supported Environments
+- **Linux Desktop / Server:** Ubuntu, Debian, and derivatives
+- **Android / Mobile Linux:** Termux, UserLand
+
+## Quick Installation
+
+Run the following commands in your terminal to download and execute the automated installer:
+
+```bash
+git clone [https://github.com/awanhitam78/verus-oto-ccminer.git](https://github.com/awanhitam78/verus-oto-ccminer.git)
+cd verus-oto-ccminer
+chmod +x install.sh
+./install.sh
